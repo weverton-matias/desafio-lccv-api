@@ -7,6 +7,7 @@ import br.ufal.lccv.todo.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -29,4 +30,14 @@ public class TaskController {
         TaskResponse task = new TaskResponse(taskService.findById(id));
         return ResponseEntity.ok(task);
     }
+
+    @Transactional
+    @PutMapping("/{id}")
+    public ResponseEntity<TaskResponse> update(@PathVariable Long id, @Valid @RequestBody TaskRequest taskRequest) {
+        Task task = taskService.findById(id);
+        task.update(taskRequest);
+        return ResponseEntity.ok(new TaskResponse(task));
+    }
+
+
 }

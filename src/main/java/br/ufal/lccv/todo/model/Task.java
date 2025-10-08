@@ -1,5 +1,6 @@
 package br.ufal.lccv.todo.model;
 
+import br.ufal.lccv.todo.dto.TaskRequest;
 import br.ufal.lccv.todo.dto.TaskType;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -24,4 +25,11 @@ public class Task {
     private OffsetDateTime created = OffsetDateTime.now();
 
 
+    public void update(TaskRequest taskRequest) {
+        type = taskRequest.type();
+        description = taskRequest.description();
+        title = taskRequest.title();
+        event_time = taskRequest.event_time();
+        done = taskRequest.done();
+    }
 }

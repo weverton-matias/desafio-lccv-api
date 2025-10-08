@@ -18,6 +18,7 @@ public class TaskService {
         task.setTitle(taskRequest.title());
         task.setDescription(taskRequest.description());
         task.setEvent_time(taskRequest.event_time());
+        task.setDone(taskRequest.done());
         return repository.save(task);
     }
 
