@@ -1,5 +1,7 @@
 package br.ufal.lccv.todo.controller;
 
+import br.ufal.lccv.todo.dto.TaskUpdateStatusRequest;
+import br.ufal.lccv.todo.dto.TaskUpdateStatusResponse;
 import br.ufal.lccv.todo.dto.TaskRequest;
 import br.ufal.lccv.todo.dto.TaskResponse;
 import br.ufal.lccv.todo.model.Task;
@@ -44,6 +46,14 @@ public class TaskController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         taskService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Transactional
+    @PatchMapping("/{id}")
+    public ResponseEntity<TaskUpdateStatusResponse> updateStatus(@Valid @RequestBody TaskUpdateStatusRequest taskUpdateStatusRequest, @PathVariable Long id) {
+        Task task = taskService.findById(id);
+        task.updateStatus(taskUpdateStatusRequest);
+        return ResponseEntity.ok(new TaskUpdateStatusResponse(task));
     }
 
 

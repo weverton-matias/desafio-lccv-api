@@ -2,6 +2,7 @@ package br.ufal.lccv.todo.model;
 
 import br.ufal.lccv.todo.dto.TaskRequest;
 import br.ufal.lccv.todo.dto.TaskType;
+import br.ufal.lccv.todo.dto.TaskUpdateStatusRequest;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -31,5 +32,9 @@ public class Task {
         title = taskRequest.title();
         event_time = taskRequest.event_time();
         done = taskRequest.done();
+    }
+
+    public void updateStatus(TaskUpdateStatusRequest taskUpdateStatusRequest) {
+        done = taskUpdateStatusRequest.done();
     }
 }
