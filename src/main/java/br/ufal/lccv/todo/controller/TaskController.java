@@ -1,6 +1,7 @@
 package br.ufal.lccv.todo.controller;
 
 import br.ufal.lccv.todo.dto.TaskRequest;
+import br.ufal.lccv.todo.dto.TaskResponse;
 import br.ufal.lccv.todo.model.Task;
 import br.ufal.lccv.todo.service.TaskService;
 import jakarta.validation.Valid;
@@ -20,6 +21,12 @@ public class TaskController {
     @PostMapping
     public ResponseEntity<Task> create(@Valid @RequestBody TaskRequest taskRequest) {
         Task task = taskService.create(taskRequest);
+        return ResponseEntity.ok(task);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TaskResponse> show(@PathVariable Long id) {
+        TaskResponse task = new TaskResponse(taskService.findById(id));
         return ResponseEntity.ok(task);
     }
 }

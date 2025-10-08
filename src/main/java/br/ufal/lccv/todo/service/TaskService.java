@@ -20,4 +20,8 @@ public class TaskService {
         task.setEvent_time(taskRequest.event_time());
         return repository.save(task);
     }
+
+    public Task findById (Long id) {
+        return repository.findById(id).orElse(null);
+    }
 }
