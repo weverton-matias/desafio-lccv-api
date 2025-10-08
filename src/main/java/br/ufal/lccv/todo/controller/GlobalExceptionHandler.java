@@ -1,7 +1,8 @@
 package br.ufal.lccv.todo.controller;
 
 
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import br.ufal.lccv.todo.service.ResourceNotFoundException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -15,7 +16,7 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
+    public ResponseEntity<?> tratarErroDeArgumentoInvalido(MethodArgumentNotValidException ex) {
         var erros = ex.getFieldErrors();
         return ResponseEntity.badRequest()
                 .body(erros.stream()
@@ -24,9 +25,14 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<?> tratarErro400(HttpMessageNotReadableException ex) {
+    public ResponseEntity<?> tratarErroDeLeituraDaRequisicao(HttpMessageNotReadableException ex) {
         String mensagem = ex.getMostSpecificCause().getMessage();
-        return ResponseEntity.badRequest().body(Map.of("erro", mensagem));
+        return ResponseEntity.badRequest().body(Map.of("error", mensagem));
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<?> tratarRecursoNaoEncontrado(ResourceNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
     }
 
     private record DadosErroValidacao(String campo, String mensagem) {
