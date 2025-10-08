@@ -1,0 +1,25 @@
+package br.ufal.lccv.todo.controller;
+
+import br.ufal.lccv.todo.dto.TaskRequest;
+import br.ufal.lccv.todo.model.Task;
+import br.ufal.lccv.todo.service.TaskService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+
+
+@RestController
+@RequestMapping("/tasks")
+public class TaskController {
+
+    @Autowired
+    private TaskService taskService;
+
+    @PostMapping
+    public ResponseEntity<Task> create(@Valid @RequestBody TaskRequest taskRequest) {
+        Task task = taskService.create(taskRequest);
+        return ResponseEntity.ok(task);
+    }
+}
