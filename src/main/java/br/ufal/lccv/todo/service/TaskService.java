@@ -25,4 +25,8 @@ public class TaskService {
     public Task findById (Long id) {
         return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Task not found"));
     }
+
+    public void deleteById (Long id) {
+        if(!repository.existsById(id)) throw new ResourceNotFoundException("Task not found");
+        repository.deleteById(id);    }
 }

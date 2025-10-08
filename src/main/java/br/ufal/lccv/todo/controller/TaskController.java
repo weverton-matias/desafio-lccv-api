@@ -39,5 +39,12 @@ public class TaskController {
         return ResponseEntity.ok(new TaskResponse(task));
     }
 
+    @Transactional
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        taskService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
 }
