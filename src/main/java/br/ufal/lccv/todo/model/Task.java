@@ -21,7 +21,10 @@ public class Task {
     private TaskType type;
     private String description;
     private String title;
-    private OffsetDateTime event_time;
+
+    @Column(name = "event_time")
+    private OffsetDateTime eventTime;
+
     private Boolean done = false;
     private OffsetDateTime created = OffsetDateTime.now();
 
@@ -30,7 +33,7 @@ public class Task {
         type = taskRequest.type();
         description = taskRequest.description();
         title = taskRequest.title();
-        event_time = taskRequest.event_time();
+        eventTime = taskRequest.event_time();
         done = taskRequest.done();
     }
 

@@ -34,8 +34,8 @@ public class TaskController {
     public ResponseEntity<List<TaskResponse>> all() {
         List<TaskResponse> tasks = taskService.findAll()
         .stream()
-        .map(TaskResponse::new) // converte cada Task em TaskResponse
-        .toList();              // coleta em uma lista (Java 16+)
+        .map(TaskResponse::new)
+        .toList();
 
         return ResponseEntity.ok(tasks);
     }
@@ -68,6 +68,18 @@ public class TaskController {
         task.updateStatus(taskUpdateStatusRequest);
         return ResponseEntity.ok(new TaskUpdateStatusResponse(task));
     }
+
+
+    @GetMapping("/filter/{period}")
+    public ResponseEntity<List<TaskResponse>> filterByPeriod(@PathVariable String period) {
+        List<TaskResponse> tasks = taskService.findByPeriod(period)
+            .stream()
+            .map(TaskResponse::new)
+            .toList();
+
+        return ResponseEntity.ok(tasks);
+    }
+
 
 
 }

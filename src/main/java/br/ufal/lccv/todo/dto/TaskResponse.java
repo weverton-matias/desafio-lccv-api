@@ -12,6 +12,6 @@ public record TaskResponse (
     Boolean done){
     
     public TaskResponse (Task task) {
-        this(task.getId(), task.getType(), task.getTitle(), task.getDescription(), task.getEvent_time(),  task.getDone());
+        this(task.getId(), task.getType(), task.getTitle(), task.getDescription(), task.getEventTime(),  task.getDone());
     }
 }
