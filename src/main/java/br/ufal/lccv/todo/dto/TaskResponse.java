@@ -4,6 +4,7 @@ import br.ufal.lccv.todo.model.Task;
 import java.time.OffsetDateTime;
 
 public record TaskResponse (
+    Long id,
     TaskType type,
     String title,
     String description,
@@ -11,6 +12,6 @@ public record TaskResponse (
     Boolean done){
     
     public TaskResponse (Task task) {
-        this(task.getType(), task.getTitle(), task.getDescription(), task.getEvent_time(),  task.getDone());
+        this(task.getId(), task.getType(), task.getTitle(), task.getDescription(), task.getEvent_time(),  task.getDone());
     }
 }
