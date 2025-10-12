@@ -3,6 +3,9 @@ package br.ufal.lccv.todo.service;
 import br.ufal.lccv.todo.dto.TaskRequest;
 import br.ufal.lccv.todo.model.Task;
 import br.ufal.lccv.todo.repository.TaskRepository;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,5 +31,11 @@ public class TaskService {
 
     public void deleteById (Long id) {
         if(!repository.existsById(id)) throw new ResourceNotFoundException("Task not found");
-        repository.deleteById(id);    }
+        repository.deleteById(id);    
+    }
+
+    public List<Task> findAll() {
+        return repository.findAll();
+    }
+
 }

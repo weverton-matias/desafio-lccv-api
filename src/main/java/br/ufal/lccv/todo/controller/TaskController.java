@@ -7,6 +7,9 @@ import br.ufal.lccv.todo.dto.TaskResponse;
 import br.ufal.lccv.todo.model.Task;
 import br.ufal.lccv.todo.service.TaskService;
 import jakarta.validation.Valid;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +28,16 @@ public class TaskController {
     public ResponseEntity<Task> create(@Valid @RequestBody TaskRequest taskRequest) {
         Task task = taskService.create(taskRequest);
         return ResponseEntity.ok(task);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TaskResponse>> all() {
+        List<TaskResponse> tasks = taskService.findAll()
+        .stream()
+        .map(TaskResponse::new) // converte cada Task em TaskResponse
+        .toList();              // coleta em uma lista (Java 16+)
+
+        return ResponseEntity.ok(tasks);
     }
 
     @GetMapping("/{id}")
